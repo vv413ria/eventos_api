@@ -42,7 +42,7 @@ router.get('/:id', async (req, res) => {
     }
 });
 
-// POST /recintos// POST /recintos
+// POST /recintos// POST /recintos// POST /recintos
 router.post('/', async (req, res) => {
     try {
         const nuevo = new Recinto({
@@ -54,10 +54,10 @@ router.post('/', async (req, res) => {
         const resultado = await nuevo.save();
         res.status(201).send({ ok: true, resultado: resultado });
     } catch (error) {
-        console.log(error.message);
-        res.status(500).send({ ok: false, error: 'Error añadiendo recinto', detalle: error.message });
+        res.status(500).send({ ok: false, error: 'Error añadiendo recinto' });
     }
 });
+
 // DELETE /recintos/:id
 router.delete('/:id', async (req, res) => {
     try {
